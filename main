@@ -1,0 +1,98 @@
+import sys
+from PyQt5.QtWidgets import (QApplication, QMainWindow, QWidget,
+                             QVBoxLayout, QHBoxLayout, QPushButton,
+                             QLineEdit, QLabel)
+from PyQt5.QtCore import Qt
+
+
+class MainWindow(QMainWindow):
+    def __init__(self):
+        super().__init__()
+        self.initUI()
+
+    def initUI(self):
+        # Настройка главного окна
+        self.setWindowTitle("Моё приложение")
+        self.setMinimumSize(400, 300)
+        self.setGeometry(100, 100, 500, 400)
+
+        # Центральный виджет
+        central_widget = QWidget()
+        self.setCentralWidget(central_widget)
+
+        # Вертикальный layout
+        main_layout = QVBoxLayout()
+        main_layout.setSpacing(15)
+        main_layout.setContentsMargins(20, 20, 20, 20)
+
+        # Метка (QLabel)
+        self.label = QLabel("Привет! Введите текст и нажмите кнопку.")
+        self.label.setAlignment(Qt.AlignCenter)
+        self.label.setStyleSheet("font-size: 14px; padding: 10px;")
+        main_layout.addWidget(self.label)
+
+        # Текстовое поле (QLineEdit)
+        self.text_input = QLineEdit()
+        self.text_input.setPlaceholderText("Введите текст здесь...")
+        self.text_input.setMinimumHeight(30)
+        main_layout.addWidget(self.text_input)
+
+        # Горизонтальный layout для кнопок
+        button_layout = QHBoxLayout()
+        button_layout.setSpacing(10)
+
+        # Кнопка "Показать" (QPushButton)
+        self.show_button = QPushButton("Показать текст")
+        self.show_button.setMinimumHeight(35)
+        self.show_button.clicked.connect(self.on_show_click)
+        button_layout.addWidget(self.show_button)
+
+        # Кнопка "Очистить" (QPushButton)
+        self.clear_button = QPushButton("Очистить")
+        self.clear_button.setMinimumHeight(35)
+        self.clear_button.clicked.connect(self.on_clear_click)
+        button_layout.addWidget(self.clear_button)
+
+        main_layout.addLayout(button_layout)
+
+        # Метка для отображения результата
+        self.result_label = QLabel("")
+        self.result_label.setAlignment(Qt.AlignCenter)
+        self.result_label.setStyleSheet("""
+            font-size: 16px; 
+            font-weight: bold; 
+            color: #2c3e50;
+            padding: 10px;
+            background-color: #ecf0f1;
+            border-radius: 5px;
+        """)
+        main_layout.addWidget(self.result_label)
+
+        # Растягиваем пустое пространство
+        main_layout.addStretch()
+
+        central_widget.setLayout(main_layout)
+
+    def on_show_click(self):
+        """Обработчик кнопки 'Показать текст'"""
+        text = self.text_input.text().strip()
+        if text:
+            self.result_label.setText(f"Вы ввели: {text}")
+        else:
+            self.result_label.setText("Вы ничего не ввели!")
+
+    def on_clear_click(self):
+        """Обработчик кнопки 'Очистить'"""
+        self.text_input.clear()
+        self.result_label.clear()
+
+
+def main():
+    app = QApplication(sys.argv)
+    window = MainWindow()
+    window.show()
+    sys.exit(app.exec_())
+
+
+if __name__ == "__main__":
+    main()
